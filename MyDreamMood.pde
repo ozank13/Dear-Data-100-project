@@ -41,6 +41,10 @@ void setup() {
   
   fill(300,30,75);
   textSize(13);
+  
+// Moon in top-right corner
+fill(245, 195, 70);
+arc(690, 65, 45, 45, -HALF_PI, HALF_PI, PIE);
 
   text("05 Oct - Strange", 40, 310);
   text("06 Oct - No memory", 40, 330);
