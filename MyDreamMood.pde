@@ -1,12 +1,14 @@
+
+
 void setup() {
   size(850, 550);
-  background(255);
+  background(20, 22, 55);
 
- 
-  fill(30);
+background(20, 22, 55);
+
+  fill(255);
   textSize(42);
   text("My Dreams", 40, 50);
-  
   
  
   fill(180, 159, 210);
@@ -35,16 +37,21 @@ void setup() {
   text("Sad", 458, 200);
   text("No memory", 570, 200);
   
-  fill(0);
+  fill(255);
   textSize(16);
   text("What do I dream about when I sleep?", 40, 270);
   
-  fill(300,30,75);
+  fill(255);
   textSize(13);
   
-// Moon in top-right corner
 fill(245, 195, 70);
-arc(690, 65, 45, 45, -HALF_PI, HALF_PI, PIE);
+noStroke();
+ellipse(730, 65, 55, 55);
+
+fill(20, 22, 55);
+ellipse(745, 45, 42, 42);
+
+fill(255);
 
   text("05 Oct - Strange", 40, 310);
   text("06 Oct - No memory", 40, 330);
