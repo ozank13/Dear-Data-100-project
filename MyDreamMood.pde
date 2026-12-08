@@ -9,6 +9,8 @@ int hoursColumn = -1;
 
 void setup() {
   size(850, 550);
+  pixelDensity(1);
+
 
   selectInput("Choose your dream CSV file:", "fileSelected");
 
