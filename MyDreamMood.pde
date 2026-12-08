@@ -7,6 +7,8 @@ int dateColumn = -1;
 int categoryColumn = -1;
 int hoursColumn = -1 ; 
 
+Dream[] dreams;
+
 void setup() {
   size(950, 950);
   pixelDensity(1);
@@ -43,14 +45,29 @@ void fileSelected(File selection) {
     println("Check your CSV headings: Date, Category, Hours.");
     return;
   }
+  dreams = new Dream[dreamData.getRowCount()];
+
+  for (int i = 0; i < dreamData.getRowCount(); i++) {
+
+    TableRow row = dreamData.getRow(i);
+
+    String date = row.getString(dateColumn);
+    String category = row.getString(categoryColumn);
+    float hours = row.getFloat(hoursColumn);
+
+    dreams[i] = new Dream(date, category, hours);
+  }
 
   dataLoaded = true;
 
   println("CSV file loaded successfully!");
-  println("Number of dreams: " + dreamData.getRowCount());
+  println("Number of dreams: " + dreams.length);
 
   redraw();
+  
 }
+  
+
 void draw() {
 
   background(20, 22, 55);
@@ -93,13 +110,8 @@ void draw() {
     text("Please select your dream CSV file.", 40, 220);
     return;
   }
-  
-    for (int i = 0; i < dreamData.getRowCount(); i++) {
 
-    TableRow row = dreamData.getRow(i);
-
-    String category = row.getString(categoryColumn);
-    float hours = row.getFloat(hoursColumn);
+  for (int i = 0; i < dreams.length; i++) {
 
     int column = i % 10;
     int rowNumber = i / 10;
@@ -107,8 +119,33 @@ void draw() {
     float x = 45 + column * 83;
     float y = 230 + rowNumber * 62;
 
+    dreams[i].display(x, y, i + 1);
+    
+  }
+  
+    textAlign(LEFT);
+   
+    
+}
+
+
+class Dream {
+
+  String date;
+  String category;
+  float hours;
+
+  Dream(String d, String c, float h) {
+    date = d;
+    category = c;
+    hours = h;
+  }
+
+
+  void display(float x, float y, int number) {
 
     float moonSize = map(constrain(hours, 5, 8), 5, 8, 25, 52);
+
     if (category.equalsIgnoreCase("Strange")) {
       fill(180, 159, 210);
     } else if (category.equalsIgnoreCase("Happy")) {
@@ -123,8 +160,7 @@ void draw() {
       fill(180);
     }
 
-
-   noStroke();
+    noStroke();
     ellipse(x, y, moonSize, moonSize);
 
 
@@ -135,8 +171,6 @@ void draw() {
     fill(255);
     textSize(10);
     textAlign(CENTER);
-    text(i + 1, x, y + 30);
+    text(number, x, y + 30);
   }
-
-  textAlign(LEFT);
 }
