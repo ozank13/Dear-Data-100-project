@@ -3,9 +3,9 @@ import java.io.File;
 Table dreamData;
 boolean dataLoaded = false;
 
-int dateColumn; 
-int categoryColumn;
-int hoursColumn; 
+int dateColumn = -1; 
+int categoryColumn = -1;
+int hoursColumn = -1 ; 
 
 void setup() {
   size(850, 550);
@@ -16,36 +16,39 @@ void setup() {
 
   background(20, 22, 55);
 
-  fill(255);
+   fill(255);
   textSize(42);
-  text("My Dreams", 40, 50);
-  
- 
-  fill(180, 159, 210);
-  ellipse(80, 150, 50, 50);
-
-
-  fill(245, 195, 70);
-  ellipse(210, 150, 50, 50);
-  
-  
-  fill(100, 145, 220);
-  ellipse(340, 150, 50, 50);
-
- 
-  fill(236, 105, 126);
-  ellipse(470, 150, 50, 50);
-  
-
-  fill(100, 180, 130);
-  ellipse(600, 150, 50, 50);
+  textAlign(LEFT);
+  text("My Dream", 40, 55);
 
   textSize(16);
-  text("Strange", 58, 200);
-  text("Happy", 190, 200);
-  text("Scary", 320, 200);
-  text("Sad", 458, 200);
-  text("No memory", 570, 200);
+  text("Bigger moons mean more hours of sleep", 40, 90);
+
+ 
+  fill(180, 159, 210);
+  ellipse(60, 145, 25, 25);
+  fill(255);
+  text("Strange", 80, 150);
+
+  fill(245, 195, 70);
+  ellipse(190, 145, 25, 25);
+  fill(255);
+  text("Happy", 210, 150);
+
+  fill(100, 145, 220);
+  ellipse(300, 145, 25, 25);
+  fill(255);
+  text("Scary", 320, 150);
+
+  fill(236, 105, 126);
+  ellipse(400, 145, 25, 25);
+  fill(255);
+  text("Sad", 420, 150);
+
+  fill(100, 180, 130);
+  ellipse(490, 145, 25, 25);
+  fill(255);
+  text("No memory", 510, 150);
   
   fill(255);
   textSize(16);
