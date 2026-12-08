@@ -31,17 +31,38 @@ void fileSelected(File selection) {
     return;
   }
 
+  String[] headings = dreamData.getColumnTitles();
+
+  for (int i = 0; i < headings.length; i++) {
+    if (headings[i].equalsIgnoreCase("Date")) dateColumn = i;
+    if (headings[i].equalsIgnoreCase("Category")) categoryColumn = i;
+    if (headings[i].equalsIgnoreCase("Hours")) hoursColumn = i;
+  }
+
+  if (dateColumn < 0 || categoryColumn < 0 || hoursColumn < 0) {
+    println("Check your CSV headings: Date, Category, Hours.");
+    return;
+  }
+
+  dataLoaded = true;
+
+  println("CSV file loaded successfully!");
+  println("Number of dreams: " + dreamData.getRowCount());
+
+  redraw();
+}
+void draw() {
 
   background(20, 22, 55);
 
-   fill(255);
+
+  fill(255);
   textSize(42);
   textAlign(LEFT);
   text("My Dream", 40, 55);
 
   textSize(16);
   text("Bigger moons mean more hours of sleep", 40, 90);
-
  
   fill(180, 159, 210);
   ellipse(60, 145, 25, 25);
