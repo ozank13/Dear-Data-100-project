@@ -3,6 +3,9 @@ import java.io.File;
 Table dreamData;
 boolean dataLoaded = false;
 
+int dateColumn = -1; 
+int categoryColumn = -1;
+int hoursColumn = -1; 
 
 void setup() {
   size(850, 550);
