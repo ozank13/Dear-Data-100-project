@@ -59,7 +59,7 @@ void draw() {
   fill(255);
   textSize(42);
   textAlign(LEFT);
-  text("My Dream", 40, 55);
+  text("My Dream Mood and Hours of Sleep", 40, 55);
 
   textSize(16);
   text("Bigger moons mean more hours of sleep", 40, 90);
