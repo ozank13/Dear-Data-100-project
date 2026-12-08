@@ -1,10 +1,15 @@
+import java.io.File;
+
+Table dreamData;
+boolean dataLoaded = false;
 
 
 void setup() {
   size(850, 550);
-  background(20, 22, 55);
 
-background(20, 22, 55);
+  selectInput("Choose your dream CSV file:", "fileSelected");
+
+  background(20, 22, 55);
 
   fill(255);
   textSize(42);
@@ -80,8 +85,43 @@ fill(255);
   text("24 Oct - No memory", 570, 390);
 
 
+  fill(255);
+  textSize(13);
+
+  if (dataLoaded) {
+    text("CSV loaded successfully! Dreams: " +
+      dreamData.getRowCount(), 40, 460);
+  } else {
+    text("Select a CSV file to load your dream data.", 40, 460);
+  }
 }
 
+void fileSelected(File selection) {
+
+
+  if (selection == null) {
+    println("No file selected.");
+    return;
+  }
+
+  dreamData = loadTable(selection.getAbsolutePath(), "header");
+
+
+  if (dreamData != null) {
+
+    dataLoaded = true;
+
+    println("CSV file loaded successfully!");
+
+ 
+    println("Number of dreams: " + dreamData.getRowCount());
+
+  } else {
+
+    println("Could not load the CSV file.");
+
+  }
+
+} 
 void draw() {
-  // The drawing is created in setup()
 }
