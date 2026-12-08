@@ -8,7 +8,7 @@ int categoryColumn = -1;
 int hoursColumn = -1 ; 
 
 void setup() {
-  size(850, 550);
+  size(950, 950);
   pixelDensity(1);
 
 
@@ -88,10 +88,6 @@ void draw() {
   ellipse(490, 145, 25, 25);
   fill(255);
   text("No memory", 510, 150);
-  
-  fill(255);
-  textSize(16);
-  text("What do I dream about when I sleep?", 40, 270);
   
    if (!dataLoaded) {
     text("Please select your dream CSV file.", 40, 220);
