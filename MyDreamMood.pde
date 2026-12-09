@@ -1,21 +1,19 @@
+
 import java.io.File;
 
 Table dreamData;
 boolean dataLoaded = false;
 
-int dateColumn = -1; 
+int dateColumn = -1;
 int categoryColumn = -1;
-int hoursColumn = -1 ; 
+int hoursColumn = -1;
 
 Dream[] dreams;
 
 void setup() {
   size(950, 950);
   pixelDensity(1);
-
-
   selectInput("Choose your dream CSV file:", "fileSelected");
-
 }
 
 void fileSelected(File selection) {
@@ -23,9 +21,8 @@ void fileSelected(File selection) {
   if (selection == null) {
     println("No file selected.");
     return;
-    
   }
-  
+
   dreamData = loadTable(selection.getAbsolutePath(), "header");
 
   if (dreamData == null) {
@@ -45,10 +42,10 @@ void fileSelected(File selection) {
     println("Check your CSV headings: Date, Category, Hours.");
     return;
   }
+
   dreams = new Dream[dreamData.getRowCount()];
 
   for (int i = 0; i < dreamData.getRowCount(); i++) {
-
     TableRow row = dreamData.getRow(i);
 
     String date = row.getString(dateColumn);
@@ -64,14 +61,11 @@ void fileSelected(File selection) {
   println("Number of dreams: " + dreams.length);
 
   redraw();
-  
 }
-  
 
 void draw() {
 
   background(20, 22, 55);
-
 
   fill(255);
   textSize(42);
@@ -80,7 +74,7 @@ void draw() {
 
   textSize(16);
   text("Bigger moons mean more hours of sleep", 40, 90);
- 
+
   fill(180, 159, 210);
   ellipse(60, 145, 25, 25);
   fill(255);
@@ -105,8 +99,8 @@ void draw() {
   ellipse(490, 145, 25, 25);
   fill(255);
   text("No memory", 510, 150);
-  
-   if (!dataLoaded) {
+
+  if (!dataLoaded) {
     text("Please select your dream CSV file.", 40, 220);
     return;
   }
@@ -120,57 +114,7 @@ void draw() {
     float y = 230 + rowNumber * 62;
 
     dreams[i].display(x, y, i + 1);
-    
-  }
-  
-    textAlign(LEFT);
-   
-    
-}
-
-
-class Dream {
-
-  String date;
-  String category;
-  float hours;
-
-  Dream(String d, String c, float h) {
-    date = d;
-    category = c;
-    hours = h;
   }
 
-
-  void display(float x, float y, int number) {
-
-    float moonSize = map(constrain(hours, 5, 8), 5, 8, 25, 52);
-
-    if (category.equalsIgnoreCase("Strange")) {
-      fill(180, 159, 210);
-    } else if (category.equalsIgnoreCase("Happy")) {
-      fill(245, 195, 70);
-    } else if (category.equalsIgnoreCase("Scary")) {
-      fill(100, 145, 220);
-    } else if (category.equalsIgnoreCase("Sad")) {
-      fill(236, 105, 126);
-    } else if (category.equalsIgnoreCase("No memory")) {
-      fill(100, 180, 130);
-    } else {
-      fill(180);
-    }
-
-    noStroke();
-    ellipse(x, y, moonSize, moonSize);
-
-
-    fill(20, 22, 55);
-    ellipse(x + moonSize * 0.3, y - 8,
-            moonSize * 0.75, moonSize * 0.75);
-
-    fill(255);
-    textSize(10);
-    textAlign(CENTER);
-    text(number, x, y + 30);
-  }
+  textAlign(LEFT);
 }
